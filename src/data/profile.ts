@@ -22,9 +22,9 @@ export const profile = {
   education: "B.Tech CSE · Manipal University Jaipur",
   status: "Open to work",
   socials: [
-    { label: "GitHub", href: `https://github.com/${MAIN}` },
-    { label: "GitHub · backup", href: `https://github.com/${BACKUP}` },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/jatin-pandey-66328141a/" },
+    // The main profile 404s while GitHub reviews it, so the GitHub link points at the backup meanwhile.
+    { label: "GitHub", href: `https://github.com/${mainAccountSuspended ? BACKUP : MAIN}` },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/jatin-pandey-dev/" },
     { label: "X", href: "https://x.com/JayDevSG" },
     { label: "LeetCode", href: "https://leetcode.com/u/KiKISJ3blF/" },
     { label: "Email", href: "mailto:jatinjio1212@gmail.com" },
@@ -91,11 +91,13 @@ export const projects: Project[] = [
   },
   {
     repo: "Hikari",
-    image: "/projects/Hikari.png",
+    image: "/projects/Hikari.jpg",
+    video: "/projects/Hikari.mp4",
     name: "Hikari",
     blurb: "Local-first anime AI companion for macOS with Live2D/VRM, phoneme-accurate lip-sync and Mac automation.",
     category: "Native & Desktop",
     stack: ["Tauri", "TypeScript", "Rust", "Python"],
+    live: "https://hikari-companion.vercel.app",
   },
   {
     repo: "Vantage",
@@ -173,6 +175,20 @@ export const projects: Project[] = [
 ];
 
 export const journey = [
+  {
+    date: "Nov 2026",
+    title: "Winter of Code Social 2026",
+    org: "Code Social",
+    text: "Hikari was accepted into WOCS. I'm its Project Admin, mentoring contributors through docs, tests, animation, audio and native macOS work.",
+    tag: "Project Admin",
+  },
+  {
+    date: "Nov 2026",
+    title: "PromptWars Virtual · Challenge 6",
+    org: "Google for Developers × Hack2skill",
+    text: "Airshift: turns a city's PM2.5 forecast into a plan for your day. A deterministic engine plus Gemini, 14 Indian cities, 51 tests.",
+    tag: "Built",
+  },
   {
     date: "Nov 2026",
     title: "Hermes Agent Plugin Hackathon",

@@ -88,7 +88,7 @@ async function ActivityData() {
   const [cal, repos, lc] = await Promise.all([getContributions(), getRepos(), getLeetCode()]);
   return (
     <>
-      <Stats repos={repos.publicRepos} stars={repos.totalStars} followers={repos.followers} contributions={cal?.total ?? 0} />
+      <Stats repos={repos.live.publicRepos} stars={repos.live.totalStars} followers={repos.live.followers} contributions={cal?.total ?? 0} />
       {cal && <Activity weeks={cal.weeks} total={cal.total} />}
       {lc && <LeetCode stats={lc} />}
     </>

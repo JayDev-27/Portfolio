@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { fallbackSponsors, mainAccountSuspended, profile } from "@/data/profile";
 import { archive } from "@/data/archive";
+import snapshot from "@/data/github-snapshot.json";
 
 /** Live data comes from the active account; while the main one is suspended, the archive fills in its history. */
 const LOGIN = profile.handle;
@@ -16,7 +17,10 @@ async function gql<T>(query: string, variables: Record<string, unknown> = {}): P
       headers: { Authorization: `Bearer ${t}`, "Content-Type": "application/json" },
       body: JSON.stringify({ query, variables }),
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.error(`GitHub GraphQL ${res.status}${res.status === 401 ? ": GITHUB_TOKEN was rejected" : ""}`);
+      return null;
+    }
     const json = await res.json();
     if (json.errors) console.error("GitHub GraphQL errors", json.errors);
     return (json.data as T) ?? null;
@@ -53,6 +57,9 @@ export async function getSponsors(): Promise<{ sponsors: Sponsor[]; live: boolea
   "use cache";
   cacheTag("sponsors");
   cacheLife("hours");
+
+  // GitHub Sponsors lives on the main account, which GitHub hides while it is under review.
+  if (mainAccountSuspended) return { sponsors: fallbackSponsors, live: false };
 
   type R = {
     user: {
@@ -105,8 +112,19 @@ function withLevels(weeks: ContributionDay[][]): ContributionDay[][] {
   );
 }
 
-/** Live calendar of the active account plus the archived main-account calendar, day by day. */
+/** Live calendar of the active account only; the activity section shows what's happening now. */
 export async function getContributions(): Promise<{ total: number; weeks: ContributionDay[][] } | null> {
+  "use cache";
+  cacheTag("github");
+
+  const live = await getLiveContributions();
+  if (live) cacheLife("hours");
+  else cacheLife("minutes");
+  return live;
+}
+
+/** Live calendar plus the archived main-account calendar, day by day (kept for when both are wanted). */
+export async function getCombinedContributions(): Promise<{ total: number; weeks: ContributionDay[][] } | null> {
   "use cache";
   cacheTag("github");
   cacheLife("hours");
@@ -213,6 +231,8 @@ export async function getRepos(): Promise<{
   publicRepos: number;
   followers: number;
   latest: RepoInfo | null;
+  /** The active account's own live numbers, without the archive. */
+  live: { totalStars: number; publicRepos: number; followers: number };
 }> {
   "use cache";
   cacheTag("github");
@@ -235,8 +255,9 @@ export async function getRepos(): Promise<{
       if (!latest && r.name !== LOGIN) latest = info;
     }
   }
+  const live = { totalStars, publicRepos: user?.public_repos ?? 0, followers: user?.followers ?? 0 };
   if (!mainAccountSuspended) {
-    return { repos, totalStars, publicRepos: user?.public_repos ?? archive.publicRepos, followers: user?.followers ?? archive.followers, latest };
+    return { repos, totalStars, publicRepos: user?.public_repos ?? archive.publicRepos, followers: user?.followers ?? archive.followers, latest, live };
   }
 
   // Main account history from the archive, plus anything new on the backup account.
@@ -252,6 +273,7 @@ export async function getRepos(): Promise<{
     publicRepos: Math.max(archive.publicRepos, user?.public_repos ?? 0),
     followers: archive.followers + (user?.followers ?? 0),
     latest,
+    live,
   };
 }
 
@@ -259,14 +281,13 @@ export type PR = { title: string; number: number; url: string; mergedAt: string 
 export type UpstreamRepo = { repo: string; owner: string; stars: number; description: string | null; logo: string; prs: PR[] };
 
 // Repos GitHub search sometimes misses; always checked in addition to the search.
-const EXTRA_UPSTREAM = ["corsairdev/corsair", "NousResearch/hermes-agent", "astral-sh/ty", "apache/libcloud"];
+const EXTRA_UPSTREAM = ["morluto/rea", "kornia/kornia", "corsairdev/corsair", "NousResearch/hermes-agent", "astral-sh/ty", "apache/libcloud"];
 const MIN_STARS = 1000;
 
 /** Merged PRs into well-known repositories I don't own (1k+ stars), grouped by repo. */
 export async function getUpstreamPRs(): Promise<UpstreamRepo[]> {
   "use cache";
   cacheTag("github");
-  cacheLife("hours");
 
   type Item = { title: string; number: number; html_url: string; repository_url: string; pull_request: { merged_at: string | null } };
   type S = { items: Item[] };
@@ -302,6 +323,20 @@ export async function getUpstreamPRs(): Promise<UpstreamRepo[]> {
     }),
   );
   const found = repos.filter((r): r is UpstreamRepo => !!r);
+  // Search is rate-limited without a token; retry soon instead of caching an empty list for hours.
+  if (results.some((r) => r)) cacheLife("hours");
+  else cacheLife("minutes");
+
+  /** Adds PRs from another source, keeping the newest repo info and never duplicating a PR. */
+  const mergeIn = (a: UpstreamRepo) => {
+    const same = found.find((f) => f.repo === a.repo);
+    if (!same) return void found.push({ ...a, prs: [...a.prs] });
+    same.prs = [...same.prs, ...a.prs.filter((p) => !same.prs.some((s) => s.number === p.number))].sort((x, y) =>
+      y.mergedAt.localeCompare(x.mergedAt),
+    );
+  };
+  // Backup-account merges saved by scripts/snapshot-github.mjs, so they show even when search fails.
+  for (const s of snapshot.upstream as UpstreamRepo[]) mergeIn(s);
 
   if (mainAccountSuspended) {
     // GitHub hides a suspended account's pull requests, so the main account's merged PRs come from the archive.
@@ -320,11 +355,7 @@ export async function getUpstreamPRs(): Promise<UpstreamRepo[]> {
         } satisfies UpstreamRepo;
       }),
     );
-    for (const a of archived) {
-      const same = found.find((f) => f.repo === a.repo);
-      if (same) same.prs = [...same.prs, ...a.prs.filter((p) => !same.prs.some((s) => s.number === p.number))].sort((x, y) => y.mergedAt.localeCompare(x.mergedAt));
-      else found.push(a);
-    }
+    for (const a of archived) mergeIn(a);
   }
   return found.sort((a, b) => b.stars - a.stars);
 }
@@ -365,7 +396,6 @@ export type RiverRepo = { name: string; weeks: number[]; total: number; lastWeek
 export async function getRiver(): Promise<{ repos: RiverRepo[]; start: string } | null> {
   "use cache";
   cacheTag("github");
-  cacheLife("hours");
 
   const WEEKS = 52;
   const now = Date.now();
@@ -424,8 +454,16 @@ export async function getRiver(): Promise<{ repos: RiverRepo[]; start: string } 
     r.lastWeek = r.weeks.reduce((last, v, i) => (v > 0 ? i : last), -1);
   }
   repos = repos.filter((r) => r.total > 0).sort((a, b) => b.total - a.total).slice(0, 9);
-  if (!repos.length) return null;
-  return { repos, start: start.toISOString() };
+  // Tokenless stats only see public, non-fork repos (and often only some of them while GitHub is still counting),
+  // so the token-made snapshot is more accurate whenever it exists.
+  const partial = !g?.user && snapshot.river.repos.length > 0;
+  if (repos.length && !partial) {
+    cacheLife("hours");
+    return { repos, start: start.toISOString() };
+  }
+  // GitHub could not be counted (no token, rate limit, stats still computing): show the saved snapshot and retry soon.
+  cacheLife("minutes");
+  return snapshot.river.repos.length ? (snapshot.river as { repos: RiverRepo[]; start: string }) : null;
 }
 
 /** Total stars across every Beatrice repository, from the Beatrice website's own API. */

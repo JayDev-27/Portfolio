@@ -15,6 +15,15 @@ The main GitHub account (`satiricalguru`) is suspended pending review, so GitHub
 - `mainAccountSuspended` in `src/data/profile.ts` is `true`: live data and repo links use the backup account `JayDev-27`, and a "GitHub · backup" link is shown.
 - `src/data/archive.ts` (+ `archive-contributions.json`) holds the main account's last known stats, stars, contribution calendar and merged upstream PRs; the site adds the backup account's live numbers on top.
 - When the main account is back, set `mainAccountSuspended = false`.
+- The activity section (contribution graph, repos, stars, followers) shows the backup account's live numbers only. Merged upstream PRs and project stars keep the archive.
+
+## GitHub snapshot
+
+`src/data/github-snapshot.json` holds the backup account's river and merged upstream PRs. The site falls back to it whenever live GitHub calls fail (no `GITHUB_TOKEN`, a revoked token, or rate limits), so those sections never go blank. Refresh it before deploying:
+
+```bash
+node scripts/snapshot-github.mjs   # uses GITHUB_TOKEN or your `gh` login; the token is never saved
+```
 
 ## Env
 

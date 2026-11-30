@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import type { Sponsor } from "@/lib/github";
-import { profile } from "@/data/profile";
+import { mainAccountSuspended, profile } from "@/data/profile";
 
 function drawPixels(c: HTMLCanvasElement | null, img: HTMLImageElement | null, n: number) {
   if (!c || !img) return;
@@ -94,7 +94,11 @@ export function SponsorWall({ sponsors, live }: { sponsors: Sponsor[]; live: boo
       </div>
       <p className="mt-5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-faint">
         <span className={`h-1.5 w-1.5 ${live ? "live-dot bg-green-400" : "bg-faint"}`} />
-        {live ? "Live from GitHub Sponsors · updates when someone sponsors" : "Cached list · GitHub could not be reached just now"}
+        {live
+          ? "Live from GitHub Sponsors · updates when someone sponsors"
+          : mainAccountSuspended
+            ? `Saved list · GitHub Sponsors is paused while @${profile.mainHandle} is under review`
+            : "Cached list · GitHub could not be reached just now"}
       </p>
     </div>
   );
