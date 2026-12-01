@@ -1,5 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
-import { fallbackSponsors, mainAccountSuspended, profile } from "@/data/profile";
+import { fallbackSponsors, hiddenSponsors, mainAccountSuspended, profile } from "@/data/profile";
 import { archive } from "@/data/archive";
 import snapshot from "@/data/github-snapshot.json";
 
@@ -57,7 +57,12 @@ export async function getSponsors(): Promise<{ sponsors: Sponsor[]; live: boolea
   "use cache";
   cacheTag("sponsors");
   cacheLife("hours");
+  const result = await fetchSponsors();
+  const hidden = new Set(hiddenSponsors.map((l) => l.toLowerCase()));
+  return { ...result, sponsors: result.sponsors.filter((s) => !hidden.has(s.login.toLowerCase())) };
+}
 
+async function fetchSponsors(): Promise<{ sponsors: Sponsor[]; live: boolean }> {
   // GitHub Sponsors lives on the main account, which GitHub hides while it is under review.
   if (mainAccountSuspended) return { sponsors: fallbackSponsors, live: false };
 

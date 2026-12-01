@@ -256,7 +256,9 @@ export const skills: Record<string, string[]> = {
   Tools: ["Git", "Docker", "Vercel", "Blender", "Figma", "Linux / macOS"],
 };
 
+/** Logins never shown in the sponsors section or the README image, even if GitHub lists them. */
+export const hiddenSponsors = ["Mxhi-04"];
+
 export const fallbackSponsors = [
-  { login: "Mxhi-04", name: "Mahi Patni", avatarUrl: "https://avatars.githubusercontent.com/u/249584456?v=4" },
   { login: "JayDev-27", name: "JoJo", avatarUrl: "https://avatars.githubusercontent.com/u/279688498?v=4" },
 ];
