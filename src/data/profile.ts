@@ -65,11 +65,13 @@ export type Project = {
 export const projects: Project[] = [
   {
     repo: "Synthid-remover",
-    image: "/projects/Synthid-remover.png",
+    image: "/projects/Synthid-remover.jpg",
+    video: "/projects/Synthid-remover.mp4",
     name: "SynthID Remover",
     blurb: "Strips AI watermarks, C2PA Content Credentials and SynthID frequency signals — 100% on your machine.",
     category: "Security",
     stack: ["TypeScript", "Signal processing", "Local-first"],
+    live: "https://jaydev-27.github.io/Synthid-remover/",
   },
   {
     repo: "beatrice-voicechanger-windows",
