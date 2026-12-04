@@ -21,7 +21,7 @@ Sections in order:
 - Bio: "CTF Grinder | App & Web Developer | AI Tinkerer — Building things, breaking things, and occasionally fixing them."
 - 81 public repos, 61 followers, 2,568 contributions this year
 - Current portfolio: satiricalguru.vercel.app (DO NOT TOUCH), profile README (DO NOT TOUCH)
-- Sponsors listing: yes. Current sponsors: JayDev-27 (JoJo)
+- Sponsors listing: yes. Current sponsors: Arxana04 (Xiafei), JayDev-27 (JoJo)
 - Top repos by stars: Synthid-remover (30), Beatrice-voicechanger-windows (22), RVC-Voicechanger (16),
   Agents-skills (9), Jarvis (8), OpenBot / Vantage / DriveVault / Teardown / Agent-Swarm (4–6)
 - Live projects: Brawlverse, Frontend-Library, Project Beatrice, MangaDock, FloodSetu, Voyara, Ai-atlas,

@@ -1,6 +1,6 @@
 {
   "login": "JayDev-27",
-  "capturedAt": "2026-12-03T15:36:32.296Z",
+  "capturedAt": "2026-12-04T10:43:16.353Z",
   "river": {
     "repos": [
       {
@@ -115,9 +115,9 @@
           0,
           0,
           0,
-          0,
-          74,
-          27
+          4,
+          82,
+          15
         ],
         "total": 101,
         "lastWeek": 51,
@@ -175,8 +175,8 @@
           0,
           0,
           0,
-          3,
-          14,
+          4,
+          13,
           0
         ],
         "total": 17,
@@ -237,9 +237,9 @@
           0,
           5,
           5,
-          2
+          3
         ],
-        "total": 12,
+        "total": 13,
         "lastWeek": 51,
         "isPrivate": false
       },
@@ -297,9 +297,9 @@
           0,
           0,
           1,
-          9
+          10
         ],
-        "total": 10,
+        "total": 11,
         "lastWeek": 51,
         "isPrivate": false
       },
@@ -417,9 +417,9 @@
           0,
           0,
           4,
-          3
+          4
         ],
-        "total": 7,
+        "total": 8,
         "lastWeek": 51,
         "isPrivate": false
       },
@@ -534,8 +534,8 @@
           0,
           0,
           0,
-          4,
-          2,
+          5,
+          1,
           0,
           0
         ],
@@ -544,13 +544,13 @@
         "isPrivate": false
       }
     ],
-    "start": "2025-12-04T15:36:22.779Z"
+    "start": "2025-12-05T10:43:07.511Z"
   },
   "upstream": [
     {
       "repo": "morluto/rea",
       "owner": "morluto",
-      "stars": 488178,
+      "stars": 489009,
       "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
       "logo": "https://avatars.githubusercontent.com/u/76467478?v=4&s=96",
       "prs": [
@@ -571,7 +571,7 @@
     {
       "repo": "kornia/kornia",
       "owner": "kornia",
-      "stars": 12503,
+      "stars": 12508,
       "description": "🐍 Geometric Computer Vision Library for Spatial AI",
       "logo": "https://avatars.githubusercontent.com/u/56968752?v=4&s=96",
       "prs": [

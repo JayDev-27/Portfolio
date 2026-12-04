@@ -101,7 +101,7 @@ export const projects: Project[] = [
     blurb: "Local-first anime AI companion for macOS with Live2D/VRM, phoneme-accurate lip-sync and Mac automation.",
     category: "Native & Desktop",
     stack: ["Tauri", "TypeScript", "Rust", "Python"],
-    live: "https://hikari-companion.vercel.app",
+    live: "https://hikari-ai-companion.vercel.app",
   },
   {
     repo: "Vantage",
@@ -262,5 +262,6 @@ export const skills: Record<string, string[]> = {
 export const hiddenSponsors = ["Mxhi-04"];
 
 export const fallbackSponsors = [
+  { login: "Arxana04", name: "Xiafei", avatarUrl: "https://avatars.githubusercontent.com/u/359067292?v=4" },
   { login: "JayDev-27", name: "JoJo", avatarUrl: "https://avatars.githubusercontent.com/u/279688498?v=4" },
 ];
