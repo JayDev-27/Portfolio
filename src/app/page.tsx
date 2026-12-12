@@ -40,7 +40,7 @@ export default function Home() {
           </Suspense>
         </Section>
 
-        <Section id="journey" index="03 · Journey" title="Hackathons & launches" kicker="First-year CSE, already shipping.">
+        <Section id="journey" index="03 · Journey" title="Open source, hackathons & launches" kicker="First-year CSE, already shipping.">
           <Journey />
         </Section>
 
