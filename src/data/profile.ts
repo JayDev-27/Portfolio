@@ -183,10 +183,10 @@ export const projects: Project[] = [
 export const journey = [
   {
     date: "Dec 2026",
-    title: "three.js · Meshlet rendering",
-    org: "mrdoob/three.js",
-    text: "I added support for reversed depth buffers to the meshlet drawing pipeline, so it can use the same depth convention as the rest of the renderer.",
-    tag: "Merged",
+    title: "Winter Hacks · Bharat Builds Tour",
+    org: "WeMakeDevs × AWS Builder Center",
+    text: "Building on AWS in a four-day online hackathon for students across India: a project that makes winter easier for someone or brings some festive cheer.",
+    tag: "Participant",
   },
   {
     date: "Nov 2026",
