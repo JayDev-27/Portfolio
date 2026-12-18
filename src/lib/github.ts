@@ -237,7 +237,7 @@ export async function getRepos(): Promise<{
   followers: number;
   latest: RepoInfo | null;
   /** The active account's own live numbers, without the archive. */
-  live: { totalStars: number; publicRepos: number; followers: number };
+  live: { totalStars: number; publicRepos: number; followers: number; stars: Record<string, number> };
 }> {
   "use cache";
   cacheTag("github");
@@ -252,15 +252,17 @@ export async function getRepos(): Promise<{
   const repos: Record<string, RepoInfo> = {};
   let totalStars = 0;
   let latest: RepoInfo | null = null;
+  const liveStars: Record<string, number> = {};
   for (const r of list ?? []) {
     const info = { name: r.name, stars: r.stargazers_count, pushedAt: r.pushed_at, description: r.description, language: r.language };
     repos[r.name] = info;
+    liveStars[r.name] = r.stargazers_count;
     if (!r.fork) {
       totalStars += r.stargazers_count;
       if (!latest && r.name !== LOGIN) latest = info;
     }
   }
-  const live = { totalStars, publicRepos: user?.public_repos ?? 0, followers: user?.followers ?? 0 };
+  const live = { totalStars, publicRepos: user?.public_repos ?? 0, followers: user?.followers ?? 0, stars: liveStars };
   if (!mainAccountSuspended) {
     return { repos, totalStars, publicRepos: user?.public_repos ?? archive.publicRepos, followers: user?.followers ?? archive.followers, latest, live };
   }

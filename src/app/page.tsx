@@ -107,10 +107,11 @@ async function RiverData() {
 }
 
 async function ProjectsData() {
-  const [{ repos }, beatrice] = await Promise.all([getRepos(), getBeatriceStars()]);
-  const stars = Object.fromEntries(Object.values(repos).map((r) => [r.name, r.stars]));
+  const [{ live }, beatrice] = await Promise.all([getRepos(), getBeatriceStars()]);
+  // Live JayDev-27 stars only; archived main-account stars are left out.
+  const stars = { ...live.stars };
   // Beatrice spans several repos; combine live stars when the website API is unavailable.
-  const combinedBeatrice = (repos["beatrice-voicechanger-windows"]?.stars ?? 0) + (repos["beatrice-voicechanger-macos"]?.stars ?? 0);
+  const combinedBeatrice = (stars["beatrice-voicechanger-windows"] ?? 0) + (stars["beatrice-voicechanger-macos"] ?? 0);
   if (beatrice !== null) stars["beatrice-voicechanger-windows"] = beatrice;
   else if (combinedBeatrice > 0) stars["beatrice-voicechanger-windows"] = combinedBeatrice;
   return <Projects projects={projects} stars={stars} />;
