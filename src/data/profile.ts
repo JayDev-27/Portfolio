@@ -39,7 +39,7 @@ export const mirrored = new Set([
   "Portfolio", "Frontend-Library", "Brawlverse", "Vantage", "Airshift", "OpenBot", "Jarvis",
   "RVC-Voicechanger", "Threejs-scroll-showcases", "Ai-atlas", "Canary", "threejs-library",
   "Synthid-remover", "beatrice-voicechanger-windows", "beatrice-voicechanger-macos",
-  "Hikari", "ledgerlite", "Aurora-Voice", "Opencode-bridge", "innodata-task-factory",
+  "Hikari", "claude-desktop-ditto", "ledgerlite", "Aurora-Voice", "Opencode-bridge", "innodata-task-factory",
 ]);
 
 export function repoUrl(repo: string): string | null {
@@ -150,14 +150,14 @@ export const projects: Project[] = [
     live: "https://brawlverse.vercel.app",
   },
   {
-    repo: "MangaDock",
-    image: "/projects/MangaDock.jpg",
-    video: "/projects/MangaDock.mp4",
-    name: "MangaDock",
-    blurb: "A free, ad-free, open-source reader for manga, manhwa and manhua.",
-    category: "Native & Desktop",
-    stack: ["TypeScript", "Next.js"],
-    live: "https://mangadock.vercel.app",
+    repo: "claude-desktop-ditto",
+    image: "/projects/claude-desktop-ditto.jpg",
+    video: "/projects/claude-desktop-ditto.mp4",
+    name: "Claude Ditto",
+    blurb: "Open-source macOS AI workspace: run Claude Code, Codex, OpenCode and more with free, local or your own models.",
+    category: "AI & Agents",
+    stack: ["Tauri", "React", "Rust", "TypeScript"],
+    live: "https://jaydev-27.github.io/claude-desktop-ditto/",
   },
   {
     repo: "FloodSetu",

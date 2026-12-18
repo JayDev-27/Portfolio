@@ -10,7 +10,7 @@ const CATS: ("All" | Category)[] = ["All", "AI & Agents", "Native & Desktop", "R
 export function Projects({ projects, stars }: { projects: Project[]; stars: Record<string, number> }) {
   const [cat, setCat] = useState<(typeof CATS)[number]>("All");
   const [showAll, setShowAll] = useState(false);
-  const list = useMemo(() => projects.filter((p) => cat === "All" || p.category === cat).sort((a, b) => Number(!a.image) - Number(!b.image)), [projects, cat]);
+  const list = useMemo(() => projects.filter((p) => cat === "All" || p.category === cat).sort((a, b) => Number(!a.image) - Number(!b.image) || (stars[b.repo] ?? 0) - (stars[a.repo] ?? 0)), [projects, cat, stars]);
   const visible = showAll || cat !== "All" ? list : list.slice(0, 6);
 
   return (

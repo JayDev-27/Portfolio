@@ -18,7 +18,7 @@
 - **Pixel name you can poke.** Every letter is a grid of pixels that scatters when you click and settles back.
 - **Selected work** with looping website demos that play as each card scrolls into view, filterable by category.
 - **Live GitHub data**: contribution graph, stars, followers, latest push and a year-of-commits "river" with koi swimming in it.
-- **Merged upstream**: pull requests merged into well-known projects (1k+ ★), such as rea, hermes-agent, three.js, awesome-mac, ty, corsair, kornia, libcloud and ttt.
+- **Merged upstream**: pull requests merged into well-known projects (1k+ ★), such as rea, hermes-agent, three.js, awesome-mac, zulip, ty, corsair, kornia, awesome-cyber-skills, libcloud and ttt.
 - **Pixel hall of fame**: every GitHub sponsor becomes a pixel portrait, refreshed instantly by a Sponsors webhook. The same list renders as an SVG for the profile README.
 - **A pixel cat** that follows the cursor, sleeps, grooms, pounces and purrs.
 - **Small touches**: a custom cursor, Jaipur clock, live view counter, LeetCode stats and a few easter eggs in *Off the clock*.
