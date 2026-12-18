@@ -270,5 +270,5 @@ export const hiddenSponsors = ["Mxhi-04"];
 
 export const fallbackSponsors = [
   { login: "Arxana04", name: "Xiafei", avatarUrl: "https://avatars.githubusercontent.com/u/359067292?v=4" },
-  { login: "JayDev-27", name: "JoJo", avatarUrl: "https://avatars.githubusercontent.com/u/279688498?v=4" },
+  { login: "JayDev-27", name: "JoJo", avatarUrl: "/img/sponsors/JayDev-27.jpg" },
 ];

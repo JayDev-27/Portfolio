@@ -22,7 +22,11 @@ async function renderSvg(): Promise<string> {
   const avatars = await Promise.all(
     sponsors.map(async (s) => {
       try {
-        const res = await fetch(`https://avatars.githubusercontent.com/${encodeURIComponent(s.login)}?s=144`);
+        // Custom pictures live in public/; read them from the repo, since this route can't fetch its own origin.
+        const src = s.avatarUrl.startsWith("/")
+          ? `https://raw.githubusercontent.com/JayDev-27/Portfolio/main/public${s.avatarUrl}`
+          : `https://avatars.githubusercontent.com/${encodeURIComponent(s.login)}?s=144`;
+        const res = await fetch(src);
         if (!res.ok) return null;
         const type = res.headers.get("content-type") ?? "image/png";
         return `data:${type};base64,${Buffer.from(await res.arrayBuffer()).toString("base64")}`;
